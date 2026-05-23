@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Books</title>
+</head>
+<body>
+
+<h1>Books</h1>
+
+<a href="/books/new">Добавить книгу</a>
+
+<ul>
+    {% for book in books %}
+        <li>
+            <a href="/books/{{ book.id }}">
+                {{ book.title }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+<div>
+    {% if has_prev %}
+        <a href="/books?page={{ page - 1 }}">
+            Назад
+        </a>
+    {% endif %}
+
+    {% if has_next %}
+        <a href="/books?page={{ page + 1 }}">
+            Вперед
+        </a>
+    {% endif %}
+</div>
+
+</body>
+</html>
